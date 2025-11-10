@@ -1,5 +1,6 @@
 package controleur;
 
+import frontiere.Clavier;
 import villagegaulois.Village;
 
 public class ControlAcheterProduit {
@@ -15,5 +16,20 @@ public class ControlAcheterProduit {
 		this.controlTrouverEtalVendeur = controlTrouverEtalVendeur;
 	}
 
-	//TODO a completer
+	public boolean controlerIdentite(String acheteur) {
+		return controlVerifierIdentite.verifierIdentite(acheteur);
+	}
+	
+	public void trouverEtals(String nomProduit) {
+		
+		Etals[] etalsMarche = controlTrouverEtalVendeur.trouverEtalVendeur(nomProduit);
+		
+		
+		if ( controlTrouverEtalVendeur.trouverEtalVendeur(nomProduit) == null) {
+			System.out.println("Désolé, personne ne vend se produit sur le marché.");
+		}
+		else {
+			
+		}
+	}
 }

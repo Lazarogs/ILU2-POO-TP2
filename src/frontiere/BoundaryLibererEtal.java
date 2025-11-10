@@ -10,7 +10,20 @@ public class BoundaryLibererEtal {
 	}
 
 	public void libererEtal(String nomVendeur) {
-		//TODO a completer
+		
+		boolean vendeurReconnu = (controlLibererEtal.isVendeur(nomVendeur));
+		
+		if (!vendeurReconnu) {
+			System.out.println("Mais vous n'êtes pas inscrits sur le marché aujourd'hui !");
+		}
+		else {
+			String[] infosEtal = controlLibererEtal.libererEtal(nomVendeur);
+			if ( infosEtal[0].equals("true") ) {
+				System.out.println("Vous avez vendu " + infosEtal[4] + " sur " + infosEtal[3] + " " + infosEtal[2]);
+				System.out.println("Au revoir " + nomVendeur + ", passez une bonne journée !");
+			}
+			
+		}
 	}
 
 }
